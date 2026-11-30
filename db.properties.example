@@ -1,0 +1,11 @@
+# Copia este archivo como db.properties (en la raíz del proyecto) y complétalo.
+# db.properties está en .gitignore: no lo subas a GitHub.
+
+db.url=jdbc:sqlserver://localhost:1433;databaseName=UrnaElectronica;encrypt=true;trustServerCertificate=true
+db.usuario=app_urna
+db.clave=LA_CLAVE_QUE_PUSISTE_EN_02_permisos.sql
+
+# Clave AES-256 (Base64) que cifra los secretos TOTP en la base de datos.
+# Genérala UNA vez ejecutando pe.uni.fiee.urna.crypto.GenerarClave y pégala aquí.
+# Si la cambias o la pierdes, nadie podrá validar su código TOTP.
+totp.clave=

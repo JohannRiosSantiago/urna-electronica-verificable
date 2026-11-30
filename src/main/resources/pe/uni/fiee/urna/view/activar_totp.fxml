@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.uni.fiee.urna.controller.ActivarTotpController"
+      styleClass="pantalla" spacing="10" alignment="CENTER">
+    <padding><Insets top="20" right="40" bottom="20" left="40"/></padding>
+
+    <Label text="Activa la verificación en dos pasos" styleClass="titulo"/>
+
+    <VBox styleClass="tarjeta" spacing="8" maxWidth="440">
+        <Label text="1. En Google Authenticator o Microsoft Authenticator, elige «Ingresar clave de configuración»." wrapText="true"/>
+        <Label text="Cuenta:"/>
+        <Label fx:id="lblCuenta" styleClass="dato"/>
+        <Label text="Clave (basada en tiempo):"/>
+        <Label fx:id="lblSecreto" styleClass="secreto"/>
+        <Label text="URI otpauth (para generar un QR, opcional):"/>
+        <TextArea fx:id="txtUri" editable="false" wrapText="true" prefRowCount="2"/>
+        <Label text="2. Escribe el código de 6 dígitos que muestra la app:" wrapText="true"/>
+        <TextField fx:id="txtCodigo" promptText="123456" styleClass="codigo" onAction="#onConfirmar"/>
+        <Button text="Activar y entrar" defaultButton="true" maxWidth="Infinity" onAction="#onConfirmar" styleClass="primario"/>
+        <Label fx:id="lblMensaje" wrapText="true"/>
+    </VBox>
+
+    <Hyperlink text="Cancelar" onAction="#onCancelar"/>
+</VBox>

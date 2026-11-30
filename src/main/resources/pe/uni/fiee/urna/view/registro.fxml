@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.uni.fiee.urna.controller.RegistroController"
+      styleClass="pantalla" spacing="12" alignment="CENTER">
+    <padding><Insets top="24" right="48" bottom="24" left="48"/></padding>
+
+    <Label text="Crear cuenta" styleClass="titulo"/>
+    <Label text="Tus datos deben coincidir con el padrón electoral" styleClass="subtitulo"/>
+
+    <VBox styleClass="tarjeta" spacing="8" maxWidth="380">
+        <Label text="Código UNI"/>
+        <TextField fx:id="txtCodigo" promptText="20234055K"/>
+        <Label text="Correo institucional"/>
+        <TextField fx:id="txtCorreo" promptText="nombre.apellido.x@uni.pe"/>
+        <Label text="Contraseña (mínimo 10 caracteres)"/>
+        <PasswordField fx:id="txtPassword"/>
+        <Label text="Repite la contraseña"/>
+        <PasswordField fx:id="txtConfirmar" onAction="#onRegistrar"/>
+        <Button text="Crear cuenta" defaultButton="true" maxWidth="Infinity" onAction="#onRegistrar" styleClass="primario"/>
+        <Label fx:id="lblMensaje" wrapText="true"/>
+    </VBox>
+
+    <Hyperlink text="Volver al inicio de sesión" onAction="#onVolver"/>
+</VBox>

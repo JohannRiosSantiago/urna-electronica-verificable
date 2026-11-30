@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.uni.fiee.urna.controller.InicioController"
+      styleClass="pantalla" spacing="12" alignment="CENTER">
+    <padding><Insets top="32" right="48" bottom="32" left="48"/></padding>
+
+    <Label fx:id="lblBienvenida" styleClass="titulo"/>
+    <Label fx:id="lblRoles" styleClass="subtitulo"/>
+
+    <VBox styleClass="tarjeta" spacing="10" maxWidth="380">
+        <Button fx:id="btnVotar" text="Emitir mi voto" maxWidth="Infinity" onAction="#onVotar" styleClass="primario"/>
+        <Button fx:id="btnAdministrar" text="Administrar elecciones" maxWidth="Infinity" onAction="#onAdministrar"/>
+        <Button fx:id="btnCustodio" text="Escrutinio (custodio)" maxWidth="Infinity" onAction="#onCustodio"/>
+        <Label fx:id="lblMensaje" wrapText="true"/>
+    </VBox>
+
+    <Hyperlink text="Cerrar sesión" onAction="#onCerrarSesion"/>
+</VBox>

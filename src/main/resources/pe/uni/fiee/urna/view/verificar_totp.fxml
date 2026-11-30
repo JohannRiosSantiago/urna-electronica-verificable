@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.uni.fiee.urna.controller.VerificarTotpController"
+      styleClass="pantalla" spacing="12" alignment="CENTER">
+    <padding><Insets top="32" right="48" bottom="32" left="48"/></padding>
+
+    <Label text="Verificación en dos pasos" styleClass="titulo"/>
+    <Label text="Ingresa el código de 6 dígitos de tu app autenticadora" styleClass="subtitulo" wrapText="true"/>
+
+    <VBox styleClass="tarjeta" spacing="10" maxWidth="380">
+        <TextField fx:id="txtCodigo" promptText="123456" styleClass="codigo" onAction="#onVerificar"/>
+        <Button text="Verificar" defaultButton="true" maxWidth="Infinity" onAction="#onVerificar" styleClass="primario"/>
+        <Label fx:id="lblMensaje" wrapText="true"/>
+    </VBox>
+
+    <Hyperlink text="Cancelar" onAction="#onCancelar"/>
+</VBox>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.uni.fiee.urna.controller.LoginController"
+      styleClass="pantalla" spacing="12" alignment="CENTER">
+    <padding><Insets top="32" right="48" bottom="32" left="48"/></padding>
+
+    <Label text="Urna Electrónica Verificable" styleClass="titulo"/>
+    <Label text="Universidad Nacional de Ingeniería" styleClass="subtitulo"/>
+
+    <VBox styleClass="tarjeta" spacing="10" maxWidth="380">
+        <Label text="Código UNI"/>
+        <TextField fx:id="txtCodigo" promptText="20234055K"/>
+        <Label text="Contraseña"/>
+        <PasswordField fx:id="txtPassword" onAction="#onIngresar"/>
+        <Button text="Ingresar" defaultButton="true" maxWidth="Infinity" onAction="#onIngresar" styleClass="primario"/>
+        <Label fx:id="lblMensaje" wrapText="true"/>
+    </VBox>
+
+    <Hyperlink text="¿Estás en el padrón y no tienes cuenta? Regístrate" onAction="#onIrRegistro"/>
+</VBox>

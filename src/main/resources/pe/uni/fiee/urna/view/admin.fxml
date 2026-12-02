@@ -58,6 +58,11 @@
                     <Button fx:id="btnAbrir" text="Abrir votación" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onAbrir"/>
                     <Button fx:id="btnCerrar" text="Cerrar votación" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onCerrar"/>
                 </HBox>
+
+                <Separator/>
+                <Label text="4. Escrutinio" styleClass="dato"/>
+                <Button fx:id="btnEscrutinio" text="Ir al escrutinio / ver resultados" maxWidth="Infinity"
+                        onAction="#onEscrutinio"/>
                 <Label fx:id="lblMensaje" wrapText="true"/>
             </VBox>
         </ScrollPane>

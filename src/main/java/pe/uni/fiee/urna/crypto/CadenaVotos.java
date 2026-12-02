@@ -6,7 +6,10 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
+import java.util.OptionalInt;
 
 /**
  * Hash de cada bloque del tablón público (urna.tablon). Cada bloque incluye el hash
@@ -43,6 +46,30 @@ public final class CadenaVotos {
         } catch (IOException | NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** Un bloque del tablón tal como está guardado en urna.tablon. */
+    public record Bloque(int secuencia, String codigo, byte[] iv, byte[] votoCifrado, byte[] claveCifrada,
+                         String grupo, byte[] hashAnterior, byte[] hashBloque) { }
+
+    /**
+     * Recorre la cadena de una elección (ordenada por secuencia) y comprueba que:
+     * las secuencias van 1, 2, 3…; cada bloque apunta al hash del anterior (el primero, a GENESIS);
+     * y el hash guardado coincide con el que se recalcula a partir del contenido.
+     * @return la secuencia del primer bloque que falla, o vacío si toda la cadena es válida.
+     */
+    public static OptionalInt primerBloqueInvalido(int eleccionId, List<Bloque> bloques) {
+        byte[] esperado = GENESIS;
+        int secuencia = 1;
+        for (Bloque b : bloques) {
+            if (b.secuencia() != secuencia || !Arrays.equals(b.hashAnterior(), esperado)) return OptionalInt.of(secuencia);
+            byte[] calculado = hashBloque(eleccionId, b.secuencia(), b.codigo(), b.iv(), b.votoCifrado(),
+                    b.claveCifrada(), b.grupo(), b.hashAnterior());
+            if (!MessageDigest.isEqual(calculado, b.hashBloque())) return OptionalInt.of(secuencia);
+            esperado = b.hashBloque();
+            secuencia++;
+        }
+        return OptionalInt.empty();
     }
 
     private static void campo(DataOutputStream out, byte[] b) throws IOException {

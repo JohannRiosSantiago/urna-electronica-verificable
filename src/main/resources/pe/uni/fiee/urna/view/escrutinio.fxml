@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.uni.fiee.urna.controller.EscrutinioController" styleClass="pantalla">
+    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets bottom="12"/></padding>
+            <Label text="Escrutinio" styleClass="titulo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Actualizar" onAction="#onActualizar"/>
+            <Button text="Volver" onAction="#onVolver"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="320">
+            <padding><Insets right="16"/></padding>
+            <Label text="Elecciones cerradas y escrutadas" styleClass="dato"/>
+            <ListView fx:id="lstElecciones" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="pantalla">
+            <VBox styleClass="tarjeta" spacing="8">
+                <Label fx:id="lblTitulo" styleClass="subtitulo-fuerte" wrapText="true"/>
+                <Label fx:id="lblEstado" styleClass="dato"/>
+                <Label fx:id="lblDetalle" wrapText="true"/>
+
+                <Separator/>
+                <Label text="1. Fragmentos de los custodios" styleClass="dato"/>
+                <Label fx:id="lblFragmentos" wrapText="true"/>
+                <ListView fx:id="lstFragmentos" prefHeight="100"/>
+                <HBox spacing="8">
+                    <Button fx:id="btnCargar" text="Cargar fragmento(s) .uev" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            onAction="#onCargar"/>
+                    <Button fx:id="btnQuitar" text="Quitar" onAction="#onQuitar"/>
+                </HBox>
+
+                <Separator/>
+                <Label text="2. Abrir la urna" styleClass="dato"/>
+                <Button fx:id="btnEscrutar" text="Abrir la urna y contar votos" maxWidth="Infinity"
+                        onAction="#onEscrutar" styleClass="primario"/>
+                <Label fx:id="lblMensaje" wrapText="true"/>
+
+                <Separator/>
+                <Label text="3. Resultados" styleClass="dato"/>
+                <TableView fx:id="tblResultados" prefHeight="220">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colOpcion" text="Opción" prefWidth="220"/>
+                        <TableColumn fx:id="colDocentes" text="Docentes" prefWidth="80"/>
+                        <TableColumn fx:id="colEstudiantes" text="Estudiantes" prefWidth="90"/>
+                        <TableColumn fx:id="colVotos" text="Votos" prefWidth="70"/>
+                        <TableColumn fx:id="colPorcentaje" text="Porcentaje" prefWidth="110"/>
+                    </columns>
+                </TableView>
+                <Label fx:id="lblVeredicto" styleClass="veredicto" wrapText="true"/>
+                <Label fx:id="lblResumen" wrapText="true"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

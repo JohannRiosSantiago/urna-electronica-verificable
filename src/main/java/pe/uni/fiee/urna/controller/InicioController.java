@@ -50,17 +50,15 @@ public class InicioController {
     }
 
     @FXML
-    private void onCustodio() { pendiente("Escrutinio k de n (UEV: módulo M4)"); }
+    private void onCustodio() {
+        if (Sesion.tieneRol(Rol.CUSTODIO)) Navegador.ir(Navegador.ESCRUTINIO);
+        else Navegador.ir(Navegador.LOGIN);
+    }
 
     @FXML
     private void onCerrarSesion() {
         Servicios.AUTH.cerrarSesion();
         Navegador.ir(Navegador.LOGIN);
-    }
-
-    private void pendiente(String modulo) {
-        if (Sesion.actual().isEmpty()) { Navegador.ir(Navegador.LOGIN); return; }
-        Vistas.exito(lblMensaje, modulo + " — en construcción.");
     }
 
     private static void mostrar(Button b, boolean visible) {

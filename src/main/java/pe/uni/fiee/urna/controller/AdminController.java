@@ -39,6 +39,7 @@ public class AdminController {
     @FXML private Button btnAbrir;
     @FXML private Button btnCerrar;
     @FXML private Button btnEliminar;
+    @FXML private Button btnEscrutinio;
     @FXML private Label lblMensaje;
 
     private final EleccionService servicio = Servicios.ELECCIONES;
@@ -101,6 +102,7 @@ public class AdminController {
         btnAbrir.setDisable(!(actual.estado() == EstadoEleccion.BORRADOR && actual.tieneClaves()));
         btnCerrar.setDisable(actual.estado() != EstadoEleccion.ABIERTA);
         btnEliminar.setDisable(actual.estado() != EstadoEleccion.BORRADOR);
+        btnEscrutinio.setDisable(actual.estado() != EstadoEleccion.CERRADA && actual.estado() != EstadoEleccion.ESCRUTADA);
     }
 
     private void limpiarDetalle() {
@@ -110,7 +112,7 @@ public class AdminController {
         lblDetalle.setText("Crea una con «Nueva elección».");
         lstOpciones.getItems().clear();
         lstCustodios.getItems().clear();
-        for (Button b : List.of(btnAgregarOpcion, btnQuitarOpcion, btnGenerar, btnAbrir, btnCerrar, btnEliminar)) b.setDisable(true);
+        for (Button b : List.of(btnAgregarOpcion, btnQuitarOpcion, btnGenerar, btnAbrir, btnCerrar, btnEliminar, btnEscrutinio)) b.setDisable(true);
         txtOpcion.setDisable(true);
     }
 
@@ -193,7 +195,7 @@ public class AdminController {
         ejecutar(() -> {
             servicio.cerrar(actual.id());
             refrescar();
-            Vistas.exito(lblMensaje, "Votación cerrada. El siguiente paso es el escrutinio con los custodios.");
+            Vistas.exito(lblMensaje, "Votación cerrada. El siguiente paso es el escrutinio: pulsa «Ir al escrutinio».");
         });
     }
 
@@ -218,6 +220,13 @@ public class AdminController {
     }
 
     // ------------------------------------------------------- navegación
+    @FXML
+    private void onEscrutinio() {
+        if (actual == null) return;
+        Contexto.seleccionarEleccion(actual.id());
+        Navegador.ir(Navegador.ESCRUTINIO);
+    }
+
     @FXML
     private void onNueva() { Navegador.ir(Navegador.NUEVA_ELECCION); }
 

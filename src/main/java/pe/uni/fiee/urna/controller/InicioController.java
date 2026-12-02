@@ -38,7 +38,10 @@ public class InicioController {
     }
 
     @FXML
-    private void onVotar() { pendiente("Emitir voto (UEV: módulo M3)"); }
+    private void onVotar() {
+        if (Sesion.tieneRol(Rol.VOTANTE)) Navegador.ir(Navegador.MIS_ELECCIONES);
+        else Navegador.ir(Navegador.LOGIN);
+    }
 
     @FXML
     private void onAdministrar() {

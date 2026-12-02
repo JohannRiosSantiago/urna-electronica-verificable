@@ -18,12 +18,18 @@ public final class Navegador {
     public static final String INICIO = "inicio.fxml";
     public static final String ADMIN = "admin.fxml";
     public static final String NUEVA_ELECCION = "nueva_eleccion.fxml";
+    public static final String MIS_ELECCIONES = "mis_elecciones.fxml";
+    public static final String PAPELETA = "papeleta.fxml";
+    public static final String COMPROBANTE = "comprobante.fxml";
 
     private static final String RUTA = "/pe/uni/fiee/urna/view/";
     private static final double[] TAM_NORMAL = {580, 600};
     private static final Map<String, double[]> TAMANOS = Map.of(
             ADMIN, new double[]{1040, 720},
-            NUEVA_ELECCION, new double[]{640, 760});
+            NUEVA_ELECCION, new double[]{660, 800},
+            MIS_ELECCIONES, new double[]{760, 600},
+            PAPELETA, new double[]{640, 720},
+            COMPROBANTE, new double[]{640, 640});
 
     private static Stage stage;
 

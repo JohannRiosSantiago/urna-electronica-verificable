@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.uni.fiee.urna.controller.PapeletaController"
+            fitToWidth="true" styleClass="pantalla">
+    <VBox spacing="12" alignment="TOP_CENTER" styleClass="pantalla">
+        <padding><Insets top="24" right="40" bottom="24" left="40"/></padding>
+        <Label text="Papeleta electrónica" styleClass="titulo"/>
+        <Label fx:id="lblEleccion" styleClass="subtitulo-fuerte" wrapText="true"/>
+
+        <VBox styleClass="tarjeta" spacing="12" maxWidth="520">
+            <Label fx:id="lblInfo" wrapText="true"/>
+            <Separator/>
+            <VBox fx:id="boxOpciones" spacing="14"/>
+            <Separator/>
+            <Button fx:id="btnVotar" text="Emitir mi voto" defaultButton="true" maxWidth="Infinity"
+                    onAction="#onVotar" styleClass="primario"/>
+            <Label fx:id="lblMensaje" wrapText="true"/>
+        </VBox>
+        <Hyperlink text="Cancelar y volver" onAction="#onCancelar"/>
+    </VBox>
+</ScrollPane>

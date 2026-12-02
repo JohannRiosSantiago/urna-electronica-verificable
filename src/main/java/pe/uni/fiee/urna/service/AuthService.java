@@ -171,6 +171,7 @@ public class AuthService {
 
     public synchronized void cerrarSesion() {
         cancelar();
+        Servicios.VOTOS.olvidarTodo();   // ninguna credencial de voto queda en memoria
         Sesion.cerrar();
     }
 

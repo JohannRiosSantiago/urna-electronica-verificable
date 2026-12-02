@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.uni.fiee.urna.controller.AdminController" styleClass="pantalla">
+    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets bottom="12"/></padding>
+            <Label text="Administración de elecciones" styleClass="titulo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Actualizar" onAction="#onActualizar"/>
+            <Button text="Volver" onAction="#onVolver"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="330">
+            <padding><Insets right="16"/></padding>
+            <Label text="Elecciones" styleClass="dato"/>
+            <ListView fx:id="lstElecciones" VBox.vgrow="ALWAYS"/>
+            <Button text="+ Nueva elección" maxWidth="Infinity" onAction="#onNueva" styleClass="primario"/>
+            <Button fx:id="btnEliminar" text="Eliminar elección (solo borrador)" maxWidth="Infinity"
+                    onAction="#onEliminar" styleClass="peligro"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="pantalla">
+            <VBox styleClass="tarjeta" spacing="8">
+                <Label fx:id="lblTitulo" styleClass="subtitulo-fuerte" wrapText="true"/>
+                <Label fx:id="lblEstado" styleClass="dato"/>
+                <Label fx:id="lblDetalle" wrapText="true"/>
+
+                <Separator/>
+                <Label text="1. Opciones de la papeleta" styleClass="dato"/>
+                <ListView fx:id="lstOpciones" prefHeight="130"/>
+                <HBox spacing="8">
+                    <TextField fx:id="txtOpcion" promptText="Nombre de la lista o candidato" HBox.hgrow="ALWAYS"
+                               onAction="#onAgregarOpcion"/>
+                    <Button fx:id="btnAgregarOpcion" text="Agregar" onAction="#onAgregarOpcion"/>
+                    <Button fx:id="btnQuitarOpcion" text="Quitar" onAction="#onQuitarOpcion"/>
+                </HBox>
+
+                <Separator/>
+                <Label text="2. Custodios y claves" styleClass="dato"/>
+                <Label fx:id="lblCustodios"/>
+                <ListView fx:id="lstCustodios" prefHeight="110"/>
+                <Button fx:id="btnGenerar" text="Generar claves y fragmentos" maxWidth="Infinity" onAction="#onGenerar"
+                        styleClass="primario"/>
+
+                <Separator/>
+                <Label text="3. Votación" styleClass="dato"/>
+                <HBox spacing="8">
+                    <Button fx:id="btnAbrir" text="Abrir votación" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onAbrir"/>
+                    <Button fx:id="btnCerrar" text="Cerrar votación" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onCerrar"/>
+                </HBox>
+                <Label fx:id="lblMensaje" wrapText="true"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

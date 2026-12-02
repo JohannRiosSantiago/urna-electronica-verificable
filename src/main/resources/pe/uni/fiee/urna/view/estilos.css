@@ -10,3 +10,6 @@
 .dato { -fx-font-weight: bold; }
 .mensaje-error { -fx-text-fill: #b00020; }
 .mensaje-ok { -fx-text-fill: #1b5e20; }
+.subtitulo-fuerte { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #333333; }
+.list-view { -fx-background-radius: 4; }
+.peligro { -fx-text-fill: #b00020; -fx-border-color: #b00020; -fx-border-radius: 3; -fx-background-radius: 3; }

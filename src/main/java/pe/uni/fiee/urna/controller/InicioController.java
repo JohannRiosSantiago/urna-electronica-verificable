@@ -41,7 +41,10 @@ public class InicioController {
     private void onVotar() { pendiente("Emitir voto (UEV: módulo M3)"); }
 
     @FXML
-    private void onAdministrar() { pendiente("Administración de elecciones (UEV: módulo M2)"); }
+    private void onAdministrar() {
+        if (Sesion.tieneRol(Rol.ADMINISTRADOR)) Navegador.ir(Navegador.ADMIN);
+        else Navegador.ir(Navegador.LOGIN);
+    }
 
     @FXML
     private void onCustodio() { pendiente("Escrutinio k de n (UEV: módulo M4)"); }

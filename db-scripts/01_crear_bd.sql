@@ -188,7 +188,7 @@ CREATE TABLE padron.evento_seguridad (
     CONSTRAINT CK_evento_tipo CHECK (tipo IN (
         'LOGIN_FALLIDO', 'CUENTA_BLOQUEADA', 'LOGIN_ADMIN', 'LOGIN_CUSTODIO',
         'ACCESO_DENEGADO', 'CUENTA_REGISTRADA', 'TOTP_ACTIVADO',
-        'PADRON_CARGADO', 'ELECCION_CREADA', 'CLAVES_GENERADAS',
+        'PADRON_CARGADO', 'ELECCION_CREADA', 'ELECCION_ELIMINADA', 'CLAVES_GENERADAS',
         'ELECCION_ABIERTA', 'ELECCION_CERRADA',
         'ESCRUTINIO_INICIADO', 'ESCRUTINIO_FALLIDO', 'ESCRUTINIO_COMPLETADO',
         'CADENA_VERIFICADA', 'CADENA_INVALIDA'))
@@ -211,7 +211,9 @@ CREATE TABLE urna.eleccion (
     estado             VARCHAR(10)     NOT NULL CONSTRAINT DF_eleccion_estado DEFAULT 'BORRADOR',
     umbral_k           TINYINT         NOT NULL,   -- custodios necesarios para abrir la urna
     total_custodios_n  TINYINT         NOT NULL,   -- fragmentos repartidos
-    clave_publica      VARBINARY(1024) NULL,       -- RSA (X.509/DER). La privada NUNCA se guarda.
+    clave_publica      VARBINARY(1024) NULL,       -- RSA-3072 (X.509/DER)
+    clave_privada_cifrada VARBINARY(4096) NULL,    -- privada (PKCS#8) cifrada con AES-GCM; la clave AES
+                                                   -- se reparte con Shamir entre los custodios (M2)
     creada_por         INT             NOT NULL,
     fecha_creacion     DATETIME2(0)    NOT NULL CONSTRAINT DF_eleccion_fecha DEFAULT SYSDATETIME(),
     CONSTRAINT PK_eleccion PRIMARY KEY (eleccion_id),
@@ -220,7 +222,10 @@ CREATE TABLE urna.eleccion (
     CONSTRAINT CK_eleccion_fechas CHECK (fecha_fin > fecha_inicio),
     CONSTRAINT CK_eleccion_kn CHECK (umbral_k >= 2 AND umbral_k <= total_custodios_n),
     -- No se puede abrir una elección sin clave pública generada
-    CONSTRAINT CK_eleccion_clave CHECK (estado = 'BORRADOR' OR clave_publica IS NOT NULL)
+    CONSTRAINT CK_eleccion_clave CHECK (estado = 'BORRADOR' OR clave_publica IS NOT NULL),
+    CONSTRAINT CK_eleccion_claves_completas CHECK (
+        (clave_publica IS NULL AND clave_privada_cifrada IS NULL)
+        OR (clave_publica IS NOT NULL AND clave_privada_cifrada IS NOT NULL))
 );
 GO
 

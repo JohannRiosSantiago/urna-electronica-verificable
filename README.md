@@ -46,6 +46,8 @@ db-scripts/       scripts SQL de la base de datos
    2. `db-scripts/02_permisos.sql` (cambia antes la contraseña de `app_urna`, solo en tu copia)
    3. `db-scripts/03_datos_padron.sql` (padrón real; no está en el repositorio)
    4. `db-scripts/04_datos_prueba.sql`
+   5. `db-scripts/05_m2_claves_eleccion.sql`
+   6. `db-scripts/06_m2_eliminar_eleccion.sql`
 
 ### 2. Configuración
 1. Copia `db.properties.example` como `db.properties` en la raíz del proyecto.

@@ -9,7 +9,7 @@
 USE master;
 GO
 IF SUSER_ID(N'app_urna') IS NULL
-    CREATE LOGIN app_urna WITH PASSWORD = N'CAMBIAR_esta_clave_2026!',
+    CREATE LOGIN app_urna WITH PASSWORD = N'Urna#Uni2026x',
         DEFAULT_DATABASE = UrnaElectronica, CHECK_POLICY = ON;
 GO
 

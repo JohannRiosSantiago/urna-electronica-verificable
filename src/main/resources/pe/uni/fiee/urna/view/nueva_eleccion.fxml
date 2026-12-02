@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.uni.fiee.urna.controller.NuevaEleccionController"
+            fitToWidth="true" styleClass="pantalla">
+    <VBox spacing="12" alignment="TOP_CENTER" styleClass="pantalla">
+        <padding><Insets top="20" right="40" bottom="20" left="40"/></padding>
+        <Label text="Nueva elección" styleClass="titulo"/>
+
+        <VBox styleClass="tarjeta" spacing="8" maxWidth="520">
+            <Label text="Nombre"/>
+            <TextField fx:id="txtNombre" promptText="Elección de representantes estudiantiles 2026"/>
+            <Label text="Descripción (opcional)"/>
+            <TextArea fx:id="txtDescripcion" prefRowCount="2" wrapText="true"/>
+
+            <Label text="Inicio"/>
+            <HBox spacing="8">
+                <DatePicker fx:id="dpInicio" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <TextField fx:id="txtHoraInicio" prefColumnCount="5" promptText="08:00"/>
+            </HBox>
+            <Label text="Fin"/>
+            <HBox spacing="8">
+                <DatePicker fx:id="dpFin" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <TextField fx:id="txtHoraFin" prefColumnCount="5" promptText="17:00"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="¿Quiénes votan?" styleClass="dato"/>
+            <CheckBox fx:id="chkDocentes" text="Docentes"/>
+            <CheckBox fx:id="chkPregrado" text="Estudiantes de pregrado"/>
+            <CheckBox fx:id="chkPosgrado" text="Estudiantes de posgrado"/>
+            <CheckBox fx:id="chkBlanco" text="Incluir la opción «Voto en blanco»"/>
+
+            <Separator/>
+            <Label text="Custodios de la clave" styleClass="dato"/>
+            <Label text="La urna solo se abre si se juntan k de los n custodios." wrapText="true"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="k ="/>
+                <ComboBox fx:id="cmbK"/>
+                <Label text="de n ="/>
+                <ComboBox fx:id="cmbN"/>
+            </HBox>
+
+            <Button text="Crear elección" defaultButton="true" maxWidth="Infinity" onAction="#onCrear" styleClass="primario"/>
+            <Label fx:id="lblMensaje" wrapText="true"/>
+        </VBox>
+        <Hyperlink text="Cancelar" onAction="#onCancelar"/>
+    </VBox>
+</ScrollPane>

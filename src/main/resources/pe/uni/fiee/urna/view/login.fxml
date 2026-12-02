@@ -21,4 +21,5 @@
     </VBox>
 
     <Hyperlink text="¿Estás en el padrón y no tienes cuenta? Regístrate" onAction="#onIrRegistro"/>
+    <Hyperlink text="Tablón público: verifica tu voto y los resultados (sin iniciar sesión)" onAction="#onIrTablon"/>
 </VBox>

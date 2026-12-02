@@ -15,6 +15,7 @@
         <Button fx:id="btnVotar" text="Emitir mi voto" maxWidth="Infinity" onAction="#onVotar" styleClass="primario"/>
         <Button fx:id="btnAdministrar" text="Administrar elecciones" maxWidth="Infinity" onAction="#onAdministrar"/>
         <Button fx:id="btnCustodio" text="Escrutinio (custodio)" maxWidth="Infinity" onAction="#onCustodio"/>
+        <Button text="Tablón público" maxWidth="Infinity" onAction="#onTablon"/>
         <Label fx:id="lblMensaje" wrapText="true"/>
     </VBox>
 

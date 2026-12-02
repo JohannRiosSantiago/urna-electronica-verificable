@@ -6,6 +6,7 @@ public final class Servicios {
     public static final EleccionService ELECCIONES = new EleccionService();
     public static final VotoService VOTOS = new VotoService();
     public static final EscrutinioService ESCRUTINIO = new EscrutinioService();
+    public static final TablonService TABLON = new TablonService();
 
     private Servicios() { }
 }

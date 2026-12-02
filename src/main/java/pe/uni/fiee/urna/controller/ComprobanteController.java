@@ -40,5 +40,12 @@ public class ComprobanteController {
     }
 
     @FXML
+    private void onTablon() {
+        if (c == null) return;
+        Contexto.setCodigoABuscar(c.codigoSeguimiento());
+        Navegador.ir(Navegador.TABLON);
+    }
+
+    @FXML
     private void onVolver() { Navegador.ir(Navegador.MIS_ELECCIONES); }
 }

@@ -56,6 +56,9 @@ public class InicioController {
     }
 
     @FXML
+    private void onTablon() { Navegador.ir(Navegador.TABLON); }
+
+    @FXML
     private void onCerrarSesion() {
         Servicios.AUTH.cerrarSesion();
         Navegador.ir(Navegador.LOGIN);

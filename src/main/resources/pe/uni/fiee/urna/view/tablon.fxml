@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.uni.fiee.urna.controller.TablonController" styleClass="pantalla">
+    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets bottom="12"/></padding>
+            <VBox>
+                <Label text="Tablón público" styleClass="titulo"/>
+                <Label text="Cualquiera puede comprobar que su voto está incluido y que nadie alteró la urna. No muestra quién votó ni por quién."
+                       styleClass="subtitulo" wrapText="true"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Volver" onAction="#onVolver"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="pantalla">
+            <VBox spacing="12">
+                <VBox styleClass="tarjeta" spacing="8">
+                    <Label text="1. Verifica tu voto" styleClass="dato"/>
+                    <HBox spacing="8">
+                        <TextField fx:id="txtCodigo" promptText="Código de seguimiento, por ejemplo ABCD-EFGH-JKLM"
+                                   HBox.hgrow="ALWAYS" onAction="#onBuscar"/>
+                        <Button text="Buscar" onAction="#onBuscar" styleClass="primario"/>
+                    </HBox>
+                    <Label fx:id="lblBusqueda" wrapText="true"/>
+                </VBox>
+
+                <VBox styleClass="tarjeta" spacing="8">
+                    <Label text="2. Audita una elección" styleClass="dato"/>
+                    <HBox spacing="8">
+                        <ComboBox fx:id="cmbEleccion" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onEleccion"/>
+                        <Button text="Verificar la cadena completa" onAction="#onVerificar"/>
+                    </HBox>
+                    <Label fx:id="lblEleccion" wrapText="true"/>
+                    <Label fx:id="lblVerificacion" wrapText="true"/>
+                    <TableView fx:id="tblBloques" prefHeight="230">
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colSecuencia" text="Bloque" prefWidth="60"/>
+                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="140"/>
+                            <TableColumn fx:id="colGrupo" text="Grupo" prefWidth="100"/>
+                            <TableColumn fx:id="colAnterior" text="Hash anterior" prefWidth="170"/>
+                            <TableColumn fx:id="colHash" text="Hash del bloque" prefWidth="170"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox styleClass="tarjeta" spacing="8">
+                    <Label text="3. Resultados publicados" styleClass="dato"/>
+                    <TableView fx:id="tblResultados" prefHeight="190">
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colOpcion" text="Opción" prefWidth="220"/>
+                            <TableColumn fx:id="colDocentes" text="Docentes" prefWidth="80"/>
+                            <TableColumn fx:id="colEstudiantes" text="Estudiantes" prefWidth="90"/>
+                            <TableColumn fx:id="colVotos" text="Votos" prefWidth="70"/>
+                            <TableColumn fx:id="colPorcentaje" text="Porcentaje" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                    <Label fx:id="lblVeredicto" styleClass="veredicto" wrapText="true"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

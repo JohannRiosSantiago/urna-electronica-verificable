@@ -22,6 +22,7 @@ public final class Navegador {
     public static final String PAPELETA = "papeleta.fxml";
     public static final String COMPROBANTE = "comprobante.fxml";
     public static final String ESCRUTINIO = "escrutinio.fxml";
+    public static final String TABLON = "tablon.fxml";
 
     private static final String RUTA = "/pe/uni/fiee/urna/view/";
     private static final double[] TAM_NORMAL = {580, 600};
@@ -31,7 +32,8 @@ public final class Navegador {
             MIS_ELECCIONES, new double[]{760, 600},
             PAPELETA, new double[]{640, 720},
             COMPROBANTE, new double[]{640, 640},
-            ESCRUTINIO, new double[]{1100, 760});
+            ESCRUTINIO, new double[]{1100, 760},
+            TABLON, new double[]{1100, 780});
 
     private static Stage stage;
 

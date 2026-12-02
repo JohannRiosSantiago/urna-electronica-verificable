@@ -28,6 +28,9 @@ public class LoginController {
     }
 
     @FXML
+    private void onIrTablon() { Navegador.ir(Navegador.TABLON); }
+
+    @FXML
     private void onIrRegistro() {
         Navegador.ir(Navegador.REGISTRO);
     }

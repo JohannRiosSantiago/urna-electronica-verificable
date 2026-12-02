@@ -14,7 +14,10 @@
     <VBox styleClass="tarjeta" spacing="10" maxWidth="520">
         <Label text="Tu código de seguimiento" styleClass="dato"/>
         <TextField fx:id="txtCodigo" editable="false" styleClass="codigo-voto"/>
-        <Button text="Copiar código" maxWidth="Infinity" onAction="#onCopiar"/>
+        <HBox spacing="8">
+            <Button text="Copiar código" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onCopiar"/>
+            <Button text="Verificar en el tablón público" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onTablon"/>
+        </HBox>
         <Label text="Guárdalo: con él podrás comprobar en el tablón público que tu voto está incluido y que nadie lo alteró. Esta pantalla no se vuelve a mostrar."
                wrapText="true"/>
         <Label text="El código no revela por quién votaste." wrapText="true" styleClass="subtitulo"/>

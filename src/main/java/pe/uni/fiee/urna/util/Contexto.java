@@ -7,6 +7,7 @@ public final class Contexto {
     private static Integer eleccionSeleccionada;
     private static Integer eleccionAVotar;
     private static Comprobante comprobante;
+    private static String codigoABuscar;
 
     private Contexto() { }
 
@@ -24,6 +25,15 @@ public final class Contexto {
     public static Integer getEleccionAVotar() { return eleccionAVotar; }
 
     public static void setComprobante(Comprobante c) { comprobante = c; }
+
+    public static void setCodigoABuscar(String codigo) { codigoABuscar = codigo; }
+
+    /** Código que el tablón público debe buscar al abrirse (y se limpia). */
+    public static String tomarCodigoABuscar() {
+        String c = codigoABuscar;
+        codigoABuscar = null;
+        return c;
+    }
 
     /** El comprobante se muestra una sola vez. */
     public static Comprobante tomarComprobante() {

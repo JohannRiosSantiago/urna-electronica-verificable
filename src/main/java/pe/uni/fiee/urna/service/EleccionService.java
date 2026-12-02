@@ -8,7 +8,9 @@ import pe.uni.fiee.urna.dao.EleccionDAO;
 import pe.uni.fiee.urna.dao.EventoDAO;
 import pe.uni.fiee.urna.model.CuentaCustodio;
 import pe.uni.fiee.urna.model.Eleccion;
+import pe.uni.fiee.urna.model.Estamento;
 import pe.uni.fiee.urna.model.EstadoEleccion;
+import pe.uni.fiee.urna.model.Facultad;
 import pe.uni.fiee.urna.model.NuevaEleccion;
 import pe.uni.fiee.urna.model.Opcion;
 import pe.uni.fiee.urna.model.Rol;
@@ -26,6 +28,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -86,6 +89,10 @@ public class EleccionService {
             int disponibles = dao.cuentasCustodio().size();
             if (d.n() > disponibles)
                 throw new ServicioException("Solo hay " + disponibles + " cuentas con rol de custodio: n no puede ser mayor.");
+            int[] padron = dao.contarPadron(d.estamentos(), d.facultadId());
+            if (padron[0] + padron[1] == 0) throw new ServicioException("Con esos filtros nadie quedaría habilitado para votar.");
+            if (d.ponderada() && (padron[0] == 0 || padron[1] == 0))
+                throw new ServicioException("El voto ponderado necesita docentes y estudiantes en el padrón.");
             int id = dao.crear(d, admin.cuentaId());
             eventos.registrar(EventoDAO.Tipo.ELECCION_CREADA, admin.cuentaId(), "Elección " + id + ": " + d.nombre());
             return id;
@@ -104,8 +111,31 @@ public class EleccionService {
             throw new ServicioException("La fecha de fin debe ser posterior a la de inicio.");
         if (d.k() < 2 || d.k() > d.n() || d.n() > 10)
             throw new ServicioException("El umbral debe cumplir 2 ≤ k ≤ n ≤ 10.");
+        if (d.tipo() == null) throw new ServicioException("Elige el tipo de elección.");
         if (d.estamentos() == null || d.estamentos().isEmpty())
             throw new ServicioException("Elige al menos un estamento que vota.");
+        if (d.tipo().porFacultad() && d.facultadId() == null)
+            throw new ServicioException("Una elección de tipo «" + d.tipo() + "» debe ser de una facultad.");
+        if ((d.pesoDocentes() == null) != (d.pesoEstudiantes() == null))
+            throw new ServicioException("Indica los dos pesos de la ponderación o ninguno.");
+        if (d.ponderada()) {
+            if (d.pesoDocentes() < 1 || d.pesoDocentes() > 9 || d.pesoEstudiantes() < 1 || d.pesoEstudiantes() > 9)
+                throw new ServicioException("Los pesos deben estar entre 1 y 9.");
+            if (!d.estamentos().contains(Estamento.DOCENTE)
+                    || !(d.estamentos().contains(Estamento.PREGRADO) || d.estamentos().contains(Estamento.POSGRADO)))
+                throw new ServicioException("El voto ponderado necesita que voten docentes y estudiantes.");
+        }
+    }
+
+    public List<Facultad> facultades() throws ServicioException {
+        Autorizador.requiere(Rol.ADMINISTRADOR);
+        try { return dao.facultades(); } catch (SQLException e) { throw new ServicioException(MSJ_BD, e); }
+    }
+
+    /** Vista previa: {docentes, estudiantes} que quedarían en el padrón. */
+    public int[] contarPadron(Set<Estamento> estamentos, Integer facultadId) throws ServicioException {
+        Autorizador.requiere(Rol.ADMINISTRADOR);
+        try { return dao.contarPadron(estamentos, facultadId); } catch (SQLException e) { throw new ServicioException(MSJ_BD, e); }
     }
 
     // --------------------------------------------------------------- opciones

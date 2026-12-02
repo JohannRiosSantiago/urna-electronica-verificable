@@ -48,6 +48,8 @@ db-scripts/       scripts SQL de la base de datos
    4. `db-scripts/04_datos_prueba.sql`
    5. `db-scripts/05_m2_claves_eleccion.sql`
    6. `db-scripts/06_m2_eliminar_eleccion.sql`
+   7. `db-scripts/07_elecciones_uni_2026.sql` (elecciones de prueba: Rector, TEUNI y tercios de facultad)
+   8. `db-scripts/08_tipos_y_ponderacion.sql` (tipo de elección, ámbito por facultad y voto ponderado)
 
 ### 2. Configuración
 1. Copia `db.properties.example` como `db.properties` en la raíz del proyecto.

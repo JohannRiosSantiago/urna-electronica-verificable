@@ -2,9 +2,12 @@ package pe.uni.fiee.urna.dao;
 
 import pe.uni.fiee.urna.model.CuentaCustodio;
 import pe.uni.fiee.urna.model.Eleccion;
+import pe.uni.fiee.urna.model.Estamento;
 import pe.uni.fiee.urna.model.EstadoEleccion;
+import pe.uni.fiee.urna.model.Facultad;
 import pe.uni.fiee.urna.model.NuevaEleccion;
 import pe.uni.fiee.urna.model.Opcion;
+import pe.uni.fiee.urna.model.TipoEleccion;
 import pe.uni.fiee.urna.util.ConexionBD;
 
 import java.sql.CallableStatement;
@@ -17,7 +20,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.Set;
 
 /** Acceso a urna.eleccion, urna.opcion, urna.custodio y al empadronamiento. */
 public class EleccionDAO {
@@ -29,8 +32,12 @@ public class EleccionDAO {
             SELECT e.eleccion_id, e.nombre, e.descripcion, e.fecha_inicio, e.fecha_fin, e.estado,
                    e.umbral_k, e.total_custodios_n,
                    CAST(CASE WHEN e.clave_publica IS NULL THEN 0 ELSE 1 END AS BIT) AS tiene_claves,
-                   (SELECT COUNT(*) FROM padron.empadronado x WHERE x.eleccion_id = e.eleccion_id) AS empadronados
-            FROM urna.eleccion e""";
+                   (SELECT COUNT(*) FROM padron.empadronado x WHERE x.eleccion_id = e.eleccion_id) AS empadronados,
+                   (SELECT COUNT(*) FROM padron.empadronado x
+                     WHERE x.eleccion_id = e.eleccion_id AND x.grupo = 'DOCENTE') AS empadronados_docentes,
+                   e.tipo, f.sigla AS facultad_sigla, e.peso_docentes, e.peso_estudiantes
+            FROM urna.eleccion e
+            LEFT JOIN padron.facultad f ON f.facultad_id = e.facultad_id""";
 
     public List<Eleccion> listar() throws SQLException {
         try (Connection cn = ConexionBD.abrir();
@@ -59,18 +66,23 @@ public class EleccionDAO {
             try {
                 int id;
                 try (PreparedStatement ps = cn.prepareStatement("""
-                        INSERT INTO urna.eleccion (nombre, descripcion, fecha_inicio, fecha_fin,
-                                                   umbral_k, total_custodios_n, creada_por)
+                        INSERT INTO urna.eleccion (nombre, descripcion, fecha_inicio, fecha_fin, umbral_k,
+                                                   total_custodios_n, creada_por, tipo, facultad_id,
+                                                   peso_docentes, peso_estudiantes)
                         OUTPUT inserted.eleccion_id
-                        VALUES (?, ?, ?, ?, ?, ?, ?)""")) {
-                    ps.setNString(1, d.nombre());
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""")) {
+                    ps.setNString(1, d.nombre().trim());
                     if (d.descripcion() == null || d.descripcion().isBlank()) ps.setNull(2, Types.NVARCHAR);
-                    else ps.setNString(2, d.descripcion());
+                    else ps.setNString(2, d.descripcion().trim());
                     ps.setTimestamp(3, Timestamp.valueOf(d.inicio()));
                     ps.setTimestamp(4, Timestamp.valueOf(d.fin()));
                     ps.setInt(5, d.k());
                     ps.setInt(6, d.n());
                     ps.setInt(7, creadaPor);
+                    ps.setString(8, d.tipo().name());
+                    setEnteroONull(ps, 9, d.facultadId());
+                    setEnteroONull(ps, 10, d.pesoDocentes());
+                    setEnteroONull(ps, 11, d.pesoEstudiantes());
                     try (ResultSet rs = ps.executeQuery()) {
                         rs.next();
                         id = rs.getInt(1);
@@ -84,15 +96,11 @@ public class EleccionDAO {
                         ps.executeUpdate();
                     }
                 }
-                // UNION elimina duplicados si una persona está en dos estamentos.
-                // Los nombres de tabla salen del enum Estamento (fijos), nunca del usuario.
-                String origen = d.estamentos().stream()
-                        .map(e -> "SELECT persona_id FROM " + e.tabla())
-                        .collect(Collectors.joining(" UNION "));
                 try (PreparedStatement ps = cn.prepareStatement(
-                        "INSERT INTO padron.empadronado (eleccion_id, persona_id) SELECT ?, persona_id FROM ("
-                                + origen + ") AS t")) {
+                        "INSERT INTO padron.empadronado (eleccion_id, persona_id, grupo) SELECT ?, persona_id, grupo FROM ("
+                                + sqlPadron(d.estamentos(), d.facultadId() != null) + ") AS t")) {
                     ps.setInt(1, id);
+                    setParametrosPadron(ps, 2, d.estamentos(), d.facultadId());
                     ps.executeUpdate();
                 }
                 cn.commit();
@@ -102,6 +110,60 @@ public class EleccionDAO {
                 throw e;
             }
         }
+    }
+
+    /**
+     * Arma el padrón (persona_id, grupo) a partir de los estamentos y la facultad.
+     * Una persona que aparece en varios estamentos queda una sola vez; si es docente,
+     * vota como DOCENTE.
+     */
+    static String sqlPadron(Set<Estamento> estamentos, boolean porFacultad) {
+        StringBuilder union = new StringBuilder();
+        for (Estamento e : Estamento.values()) {
+            if (!estamentos.contains(e)) continue;
+            if (union.length() > 0) union.append(" UNION ALL ");
+            union.append(e.sql(porFacultad));
+        }
+        return "SELECT persona_id, CASE WHEN MAX(CASE grupo WHEN 'DOCENTE' THEN 1 ELSE 0 END) = 1"
+                + " THEN 'DOCENTE' ELSE 'ESTUDIANTE' END AS grupo FROM (" + union + ") AS u GROUP BY persona_id";
+    }
+
+    private static void setParametrosPadron(PreparedStatement ps, int desde, Set<Estamento> estamentos,
+                                            Integer facultadId) throws SQLException {
+        if (facultadId == null) return;
+        int i = desde;
+        for (Estamento e : Estamento.values()) {
+            if (estamentos.contains(e)) ps.setInt(i++, facultadId);
+        }
+    }
+
+    /** Vista previa del padrón: {docentes, estudiantes} que quedarían habilitados. */
+    public int[] contarPadron(Set<Estamento> estamentos, Integer facultadId) throws SQLException {
+        if (estamentos.isEmpty()) return new int[]{0, 0};
+        try (Connection cn = ConexionBD.abrir();
+             PreparedStatement ps = cn.prepareStatement(
+                     "SELECT SUM(CASE grupo WHEN 'DOCENTE' THEN 1 ELSE 0 END), SUM(CASE grupo WHEN 'ESTUDIANTE' THEN 1 ELSE 0 END) FROM ("
+                             + sqlPadron(estamentos, facultadId != null) + ") AS t")) {
+            setParametrosPadron(ps, 1, estamentos, facultadId);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return new int[]{rs.getInt(1), rs.getInt(2)};
+            }
+        }
+    }
+
+    public List<Facultad> facultades() throws SQLException {
+        try (Connection cn = ConexionBD.abrir();
+             PreparedStatement ps = cn.prepareStatement("SELECT facultad_id, sigla, nombre FROM padron.facultad ORDER BY sigla");
+             ResultSet rs = ps.executeQuery()) {
+            List<Facultad> out = new ArrayList<>();
+            while (rs.next()) out.add(new Facultad(rs.getInt(1), rs.getString(2), rs.getString(3)));
+            return out;
+        }
+    }
+
+    private static void setEnteroONull(PreparedStatement ps, int i, Integer v) throws SQLException {
+        if (v == null) ps.setNull(i, Types.TINYINT); else ps.setInt(i, v);
     }
 
     public List<Opcion> opciones(int eleccionId) throws SQLException {
@@ -259,9 +321,15 @@ public class EleccionDAO {
     }
 
     private static Eleccion mapear(ResultSet rs) throws SQLException {
+        int pd = rs.getInt("peso_docentes");
+        Integer pesoDoc = rs.wasNull() ? null : pd;
+        int pe = rs.getInt("peso_estudiantes");
+        Integer pesoEst = rs.wasNull() ? null : pe;
         return new Eleccion(rs.getInt("eleccion_id"), rs.getString("nombre"), rs.getString("descripcion"),
                 rs.getTimestamp("fecha_inicio").toLocalDateTime(), rs.getTimestamp("fecha_fin").toLocalDateTime(),
                 EstadoEleccion.valueOf(rs.getString("estado")), rs.getInt("umbral_k"),
-                rs.getInt("total_custodios_n"), rs.getBoolean("tiene_claves"), rs.getInt("empadronados"));
+                rs.getInt("total_custodios_n"), rs.getBoolean("tiene_claves"), rs.getInt("empadronados"),
+                TipoEleccion.valueOf(rs.getString("tipo")), rs.getString("facultad_sigla"), pesoDoc, pesoEst,
+                rs.getInt("empadronados_docentes"));
     }
 }

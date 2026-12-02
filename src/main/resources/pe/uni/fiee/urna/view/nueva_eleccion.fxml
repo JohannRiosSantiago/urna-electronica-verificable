@@ -10,12 +10,41 @@
         <padding><Insets top="20" right="40" bottom="20" left="40"/></padding>
         <Label text="Nueva elección" styleClass="titulo"/>
 
-        <VBox styleClass="tarjeta" spacing="8" maxWidth="520">
+        <VBox styleClass="tarjeta" spacing="8" maxWidth="560">
+            <Label text="Tipo de elección" styleClass="dato"/>
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" onAction="#onTipo"/>
+            <Label text="Al elegir el tipo se completan quiénes votan y la ponderación. Puedes ajustarlos."
+                   wrapText="true" styleClass="subtitulo"/>
+
             <Label text="Nombre"/>
-            <TextField fx:id="txtNombre" promptText="Elección de representantes estudiantiles 2026"/>
+            <TextField fx:id="txtNombre" promptText="Elección de Decano FIEE 2026"/>
             <Label text="Descripción (opcional)"/>
             <TextArea fx:id="txtDescripcion" prefRowCount="2" wrapText="true"/>
 
+            <Separator/>
+            <Label text="¿Quiénes votan?" styleClass="dato"/>
+            <Label text="Ámbito"/>
+            <ComboBox fx:id="cmbFacultad" maxWidth="Infinity" promptText="Elige la facultad"/>
+            <CheckBox fx:id="chkDocentes" text="Docentes"/>
+            <CheckBox fx:id="chkPregrado" text="Estudiantes de pregrado"/>
+            <CheckBox fx:id="chkPosgrado" text="Estudiantes de posgrado"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="Ver cuántos votan" onAction="#onVerPadron"/>
+                <Label fx:id="lblPadron" wrapText="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <Separator/>
+            <CheckBox fx:id="chkPonderado" text="Voto ponderado (Ley Universitaria 30220)" onAction="#onPonderado"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Peso docentes"/>
+                <ComboBox fx:id="cmbPesoDocentes"/>
+                <Label text="Peso estudiantes"/>
+                <ComboBox fx:id="cmbPesoEstudiantes"/>
+            </HBox>
+            <Label text="Con 2 y 1: los docentes cuentan 2/3 del resultado y los estudiantes 1/3."
+                   wrapText="true" styleClass="subtitulo"/>
+
+            <Separator/>
             <Label text="Inicio"/>
             <HBox spacing="8">
                 <DatePicker fx:id="dpInicio" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
@@ -26,12 +55,6 @@
                 <DatePicker fx:id="dpFin" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                 <TextField fx:id="txtHoraFin" prefColumnCount="5" promptText="17:00"/>
             </HBox>
-
-            <Separator/>
-            <Label text="¿Quiénes votan?" styleClass="dato"/>
-            <CheckBox fx:id="chkDocentes" text="Docentes"/>
-            <CheckBox fx:id="chkPregrado" text="Estudiantes de pregrado"/>
-            <CheckBox fx:id="chkPosgrado" text="Estudiantes de posgrado"/>
             <CheckBox fx:id="chkBlanco" text="Incluir la opción «Voto en blanco»"/>
 
             <Separator/>

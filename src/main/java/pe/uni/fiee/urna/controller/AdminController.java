@@ -50,6 +50,7 @@ public class AdminController {
     private void initialize() {
         lstCustodios.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         lstElecciones.getSelectionModel().selectedItemProperty().addListener((obs, antes, ahora) -> {
+            lblMensaje.setText("");          // el mensaje de la acción anterior no se arrastra
             if (ahora != null) ejecutar(() -> mostrar(ahora.id()));
         });
         ejecutar(() -> cargar(Contexto.tomarEleccionSeleccionada()));
@@ -72,8 +73,12 @@ public class AdminController {
         lblTitulo.setText(actual.nombre());
         lblEstado.setText("Estado: " + actual.estado()
                 + (actual.tieneClaves() ? "  ·  claves generadas" : "  ·  sin claves"));
-        lblDetalle.setText("Periodo: " + actual.periodo()
+        lblDetalle.setText("Tipo: " + actual.tipo() + "  ·  Ámbito: " + actual.ambito()
+                + "\nPeriodo: " + actual.periodo()
                 + "\nEmpadronados: " + actual.empadronados()
+                + " (" + actual.empadronadosDocentes() + " docentes, "
+                + (actual.empadronados() - actual.empadronadosDocentes()) + " estudiantes)"
+                + "\n" + actual.ponderacion()
                 + "\nUmbral: se necesitan " + actual.k() + " de " + actual.n() + " custodios para abrir la urna"
                 + (actual.descripcion() == null ? "" : "\n" + actual.descripcion()));
         lstOpciones.getItems().setAll(servicio.opciones(id));

@@ -17,3 +17,7 @@
 .codigo-voto { -fx-font-family: "Consolas", monospace; -fx-font-size: 24px; -fx-font-weight: bold; -fx-alignment: center; }
 .hash { -fx-font-family: "Consolas", monospace; -fx-font-size: 11px; -fx-text-fill: #555555; }
 .veredicto { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #7a0019; -fx-padding: 6 0 2 0; }
+.menu-bar { -fx-background-color: white; -fx-border-color: transparent transparent #dddddd transparent; }
+.menu-bar .menu:hover, .menu-bar .menu:showing { -fx-background-color: #f3e6e8; }
+.menu-item:focused { -fx-background-color: #7a0019; }
+.menu-item:focused .label { -fx-text-fill: white; }

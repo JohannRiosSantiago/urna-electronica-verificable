@@ -5,15 +5,50 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="pe.uni.fiee.urna.controller.AdminController" styleClass="pantalla">
+
+    <!-- Barra de menú (como en la Guía 04): reemplaza los botones sueltos de la cabecera -->
+    <top>
+        <MenuBar fx:id="menuBar">
+            <Menu text="_Elecciones">
+                <MenuItem text="_Nueva elección…" accelerator="Shortcut+N" onAction="#onNueva"/>
+                <MenuItem fx:id="miEliminar" text="_Eliminar elección (solo borrador)" onAction="#onEliminar"/>
+                <SeparatorMenuItem/>
+                <MenuItem fx:id="miGenerar" text="_Generar claves y fragmentos…" onAction="#onGenerar"/>
+                <MenuItem fx:id="miAbrir" text="_Abrir votación" onAction="#onAbrir"/>
+                <MenuItem fx:id="miCerrar" text="_Cerrar votación" onAction="#onCerrar"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Ac_tualizar" accelerator="F5" onAction="#onActualizar"/>
+            </Menu>
+            <Menu text="E_scrutinio">
+                <MenuItem fx:id="miEscrutinio" text="_Ir al escrutinio / ver resultados" accelerator="Shortcut+E"
+                          onAction="#onEscrutinio"/>
+            </Menu>
+            <Menu text="_Roles">
+                <MenuItem text="_Roles y custodios…" accelerator="Shortcut+R" onAction="#onRoles"/>
+            </Menu>
+            <Menu text="_Tablón">
+                <MenuItem text="Abrir _tablón público" accelerator="Shortcut+T" onAction="#onTablon"/>
+            </Menu>
+            <Menu text="Se_sión">
+                <MenuItem text="_Volver al inicio" accelerator="Shortcut+I" onAction="#onVolver"/>
+                <MenuItem text="_Cerrar sesión" accelerator="Shortcut+L" onAction="#onCerrarSesion"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="_Salir" accelerator="Shortcut+Q" onAction="#onSalir"/>
+            </Menu>
+            <Menu text="_Ayuda">
+                <MenuItem text="_Acerca de…" onAction="#onAcercaDe"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+    <BorderPane>
     <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
 
     <top>
         <HBox spacing="12" alignment="CENTER_LEFT">
             <padding><Insets bottom="12"/></padding>
             <Label text="Administración de elecciones" styleClass="titulo"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Actualizar" onAction="#onActualizar"/>
-            <Button text="Volver" onAction="#onVolver"/>
         </HBox>
     </top>
 
@@ -66,5 +101,7 @@
                 <Label fx:id="lblMensaje" wrapText="true"/>
             </VBox>
         </ScrollPane>
+    </center>
+    </BorderPane>
     </center>
 </BorderPane>

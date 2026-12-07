@@ -1,9 +1,11 @@
 package pe.uni.fiee.urna.controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TextField;
 import javafx.stage.DirectoryChooser;
@@ -41,6 +43,11 @@ public class AdminController {
     @FXML private Button btnEliminar;
     @FXML private Button btnEscrutinio;
     @FXML private Label lblMensaje;
+    @FXML private MenuItem miEliminar;
+    @FXML private MenuItem miGenerar;
+    @FXML private MenuItem miAbrir;
+    @FXML private MenuItem miCerrar;
+    @FXML private MenuItem miEscrutinio;
 
     private final EleccionService servicio = Servicios.ELECCIONES;
     private Eleccion actual;
@@ -50,6 +57,12 @@ public class AdminController {
     @FXML
     private void initialize() {
         lstCustodios.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        // Cada opción del menú se habilita igual que su botón, según el estado de la elección
+        miEliminar.disableProperty().bind(btnEliminar.disableProperty());
+        miGenerar.disableProperty().bind(btnGenerar.disableProperty());
+        miAbrir.disableProperty().bind(btnAbrir.disableProperty());
+        miCerrar.disableProperty().bind(btnCerrar.disableProperty());
+        miEscrutinio.disableProperty().bind(btnEscrutinio.disableProperty());
         lstElecciones.getSelectionModel().selectedItemProperty().addListener((obs, antes, ahora) -> {
             lblMensaje.setText("");          // el mensaje de la acción anterior no se arrastra
             if (ahora != null) ejecutar(() -> mostrar(ahora.id()));
@@ -228,6 +241,9 @@ public class AdminController {
     }
 
     @FXML
+    private void onRoles() { Navegador.ir(Navegador.ROLES); }
+
+    @FXML
     private void onNueva() { Navegador.ir(Navegador.NUEVA_ELECCION); }
 
     @FXML
@@ -235,6 +251,32 @@ public class AdminController {
 
     @FXML
     private void onVolver() { Navegador.ir(Navegador.INICIO); }
+
+    @FXML
+    private void onTablon() { Navegador.ir(Navegador.TABLON); }
+
+    @FXML
+    private void onCerrarSesion() {
+        Servicios.AUTH.cerrarSesion();
+        Navegador.ir(Navegador.LOGIN);
+    }
+
+    @FXML
+    private void onSalir() {
+        if (!Vistas.confirmar("Salir", "Se cerrará tu sesión y la aplicación. ¿Salir?")) return;
+        Servicios.AUTH.cerrarSesion();
+        Platform.exit();
+    }
+
+    @FXML
+    private void onAcercaDe() {
+        Vistas.informar("Acerca de",
+                "Urna Electrónica Verificable v1.0\n"
+                        + "Ingeniería de Software · CIB02 · UNI-FIEE · 2026-II\n\n"
+                        + "Rios Santiago, Ordoñez Huaringa, Yaulilahua Llancari\n\n"
+                        + "Atajos: Ctrl+N nueva elección · F5 actualizar · Ctrl+E escrutinio · "
+                        + "Ctrl+R roles · Ctrl+T tablón · Ctrl+L cerrar sesión");
+    }
 
     private void ejecutar(Accion a) {
         try {

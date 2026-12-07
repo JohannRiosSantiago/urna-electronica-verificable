@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.uni.fiee.urna.controller.RolesController" styleClass="pantalla">
+    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets bottom="12"/></padding>
+            <Label text="Roles y custodios" styleClass="titulo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Volver" onAction="#onVolver"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="380">
+            <padding><Insets right="16"/></padding>
+            <Label text="Administradores y custodios actuales" styleClass="dato"/>
+            <ListView fx:id="lstCuentas" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox styleClass="tarjeta" spacing="10">
+            <Label text="Buscar cuenta" styleClass="dato"/>
+            <HBox spacing="8">
+                <TextField fx:id="txtCodigo" promptText="Código UNI, por ejemplo 20234055K" HBox.hgrow="ALWAYS"
+                           onAction="#onBuscar"/>
+                <Button text="Buscar" onAction="#onBuscar" styleClass="primario"/>
+            </HBox>
+            <Label fx:id="lblCuenta" wrapText="true"/>
+
+            <Separator/>
+            <Label text="Administrador (comité electoral)" styleClass="dato"/>
+            <HBox spacing="8">
+                <Button fx:id="btnDarAdmin" text="Dar rol" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onDarAdmin"/>
+                <Button fx:id="btnQuitarAdmin" text="Quitar rol" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        onAction="#onQuitarAdmin" styleClass="peligro"/>
+            </HBox>
+
+            <Label text="Custodio de la clave" styleClass="dato"/>
+            <HBox spacing="8">
+                <Button fx:id="btnDarCustodio" text="Dar rol" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onDarCustodio"/>
+                <Button fx:id="btnQuitarCustodio" text="Quitar rol" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        onAction="#onQuitarCustodio" styleClass="peligro"/>
+            </HBox>
+
+            <Label fx:id="lblMensaje" wrapText="true"/>
+            <Separator/>
+            <Label wrapText="true" styleClass="subtitulo"
+                   text="Reglas: siempre queda al menos un administrador; nadie se quita su propio rol de administrador; no se quita el rol de custodio a quien guarda un fragmento de una elección sin escrutar. Los custodios de una elección se eligen al generar sus claves. Los cambios valen desde el próximo inicio de sesión."/>
+        </VBox>
+    </center>
+</BorderPane>
